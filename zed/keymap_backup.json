@@ -1,0 +1,22 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-shift-e": "project_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "cmd-shift-e": "project_panel::ToggleFocus",
+      "enter": "project_panel::OpenPermanent",
+      "space": "project_panel::Open",
+      "right": "project_panel::ExpandSelectedEntry",
+      "left": "project_panel::CollapseSelectedEntry",
+      "up": "menu::SelectPrev",
+      "down": "menu::SelectNext",
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory"
+    }
+  }
+]

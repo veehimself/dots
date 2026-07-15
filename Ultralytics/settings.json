@@ -1,0 +1,21 @@
+{
+  "settings_version": "0.0.6",
+  "datasets_dir": "/home/immerensis/personal/traffic-management-system/datasets",
+  "weights_dir": "/home/immerensis/personal/traffic-management-system/backend/weights",
+  "runs_dir": "/home/immerensis/personal/traffic-management-system/backend/runs",
+  "uuid": "f3a45e89357ce3543ff58062fe17c7ce8abc05e046a402c7cd1f60e51b21f1ff",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "hub": true,
+  "mlflow": true,
+  "neptune": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

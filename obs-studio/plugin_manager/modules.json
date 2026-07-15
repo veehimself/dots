@@ -1,0 +1,32 @@
+[
+    {
+        "display_name": "",
+        "enabled": true,
+        "encoders": [],
+        "id": "",
+        "module_name": "wlrobs",
+        "outputs": [],
+        "services": [],
+        "sources": [
+            "wlrobs-scpy",
+            "wlrobs-dmabuf"
+        ],
+        "version": ""
+    },
+    {
+        "display_name": "",
+        "enabled": true,
+        "encoders": [
+            "obs-va-varenderD129h264enc",
+            "obs-va-varenderD129h265enc",
+            "obs-va-vah264enc",
+            "obs-va-vah265enc"
+        ],
+        "id": "",
+        "module_name": "obs-vaapi",
+        "outputs": [],
+        "services": [],
+        "sources": [],
+        "version": ""
+    }
+]

@@ -1,0 +1,16 @@
+{
+	"collections": [
+		{
+			"path": "/home/immerensis/Documents/Sample API Collection",
+			"securityConfig": {
+				"jsSandboxMode": "safe"
+			}
+		},
+		{
+			"path": "/home/immerensis/vee-code/kalavan-api-testing/Kalavan",
+			"securityConfig": {
+				"jsSandboxMode": "safe"
+			}
+		}
+	]
+}

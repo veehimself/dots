@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# wshowkeys toggle — Catppuccin Mocha, bottom-right corner
+
+if pgrep -x wshowkeys > /dev/null; then
+    pkill -x wshowkeys
+    notify-send -a "wshowkeys" "Key display OFF" -i input-keyboard -t 1500
+else
+    # Catppuccin Mocha colors:
+    # -b background: Base #1e1e2e with alpha CC
+    # -f foreground: Text #cdd6f4
+    # -s special (modifiers): Mauve #cba6f7
+    wshowkeys \
+        -b '#313244DD' \
+        -f '#cdd6f4' \
+        -s '#cba6f7' \
+        -F 'JetBrainsMono Nerd Font 22' \
+        -t 1.5 &   
+    notify-send -a "wshowkeys" "Key display ON" -i input-keyboard -t 1500
+fi

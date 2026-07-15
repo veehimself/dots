@@ -1,0 +1,145 @@
+// ╔══════════════════════════════════════════════╗
+// ║  waybar config.jsonc — Catppuccin Mocha      ║
+// ║  ~/.config/waybar/config.jsonc               ║
+// ╚══════════════════════════════════════════════╝
+
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "output": ["eDP-1"],
+  "spacing": 4,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+
+  // ── Layout ──────────────────────────────────────────────────────────────
+  // Left:   [Workspaces]
+  // Center: [Clock — click to toggle time ↔ date]
+  // Right:  [CPU] [RAM] [AK820Battery] [Tray | Audio | Network | BT | Battery]
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["custom/clock"],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "custom/ak820battery",
+    "backlight",
+    "pulseaudio",
+    "network",
+    "bluetooth",
+    "battery",
+  ],
+
+  // ── Workspaces ───────────────────────────────────────────────────────────
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-click": "activate",
+    "all-outputs": false,
+    "active-only": false,
+    "sort-by-number": true,
+  },
+
+  // ── Clock — toggles between HH:MM and Day DD Mon on click ───────────────
+  // Uses ~/.config/waybar/scripts/clock.sh + clock-toggle.sh
+  // signal 8 = SIGRTMIN+8 → instant refresh after toggle
+  "custom/clock": {
+    "exec": "~/.config/waybar/scripts/clock.sh",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/clock-toggle.sh",
+    "signal": 8,
+    "tooltip": false,
+    "format": "{}",
+  },
+
+  // ── AK820 Keyboard Battery ───────────────────────────────────────────────
+  // Reads from /tmp/ak820_battery_cache written by your existing ak820_listen.sh
+  "custom/ak820battery": {
+    "exec": "~/.config/waybar/scripts/ak820_battery.sh",
+    "return-type": "json",
+    "interval": 30,
+    "tooltip": true,
+    "format": "󰌌 {text}",
+  },
+
+  // ── System Info ──────────────────────────────────────────────────────────
+  "cpu": {
+    "format": "\uf4bc {usage}%",
+    "interval": 2,
+    "tooltip": true,
+    "tooltip-format": "CPU usage: {usage}%\nLoad: {load}",
+  },
+
+  "memory": {
+    "format": " {percentage}%",
+    "interval": 2,
+    "tooltip": true,
+    "tooltip-format": "{used:0.1f} GiB used / {total:0.1f} GiB total",
+  },
+
+  // ── Brightness ───────────────────────────────────────────────────────────
+  // scroll up/down on the pill to raise/lower brightness
+  // requires brightnessctl (pacman -S brightnessctl)
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["\uDB80\uDCDE", "\uDB80\uDCDF", "\uDB80\uDCE0"],
+    "on-scroll-down": "brightnessctl set +5%",
+    "on-scroll-up": "brightnessctl set 5%-",
+    "smooth-scrolling-threshold": 1,
+    "tooltip": false,
+  },
+
+  // ── Audio ─────────────────────────────────────────────────────────────────
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"],
+      "headphone": "󰋋",
+      "hands-free": "󰋋",
+      "headset": "󰋋",
+    },
+    "on-click": "pavucontrol -t 3",
+    "on-click-right": "pavucontrol -t 4",
+    "tooltip-format": "{desc}",
+  },
+
+  // ── Network ──────────────────────────────────────────────────────────────
+  "network": {
+    "format-wifi": "󰤨 wifi", //󰤨 {essid}
+    "format-ethernet": "󰈀 {ifname}",
+    "format-disconnected": "󰤭 offline",
+    "on-click": "~/.config/hypr/scripts/network-menu.sh",
+    "on-click-right": "nm-connection-editor",
+    "tooltip-format": "IP: {ipaddr}\nInterface: {ifname}",
+    "tooltip-format-wifi": "{essid}\nIP: {ipaddr}\nSignal: {signaldBm} dBm",
+  },
+
+  // ── Bluetooth ─────────────────────────────────────────────────────────────
+  // format-connected-battery fires when the connected device exposes a battery
+  // level over BlueZ — works for AK820 if it advertises GATT battery service.
+  // If it doesn't, the custom/ak820battery module above is the reliable fallback.
+  "bluetooth": {
+    "format": "󰂯",
+    "format-connected": "󰂱",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    "format-disabled": "󰂲",
+    "on-click": "blueman-manager",
+    "tooltip-format": "Bluetooth: {controller_alias}\nStatus: off",
+    "tooltip-format-connected": "{controller_alias}\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "  {device_alias}",
+    "tooltip-format-enumerate-connected-battery": "  {device_alias}  {device_battery_percentage}%",
+  },
+
+  // ── Battery (laptop) ──────────────────────────────────────────────────────
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰁹 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "states": {
+      "warning": 30,
+      "critical": 15,
+    },
+    "tooltip-format": "{timeTo}\n{capacity}% — {power:.2f} W",
+  },
+}

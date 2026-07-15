@@ -1,0 +1,4 @@
+**/obs-websocket/
+*.bak
+*.key
+**/.tmp/

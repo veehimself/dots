@@ -1,0 +1,240 @@
+add_newline = false
+
+palette = 'catppuccin_mocha'
+
+[palettes.catppuccin_mocha]
+rosewater = '#f5e0dc'
+flamingo  = '#f2cdcd'
+pink      = '#f5c2e7'
+mauve     = '#cba6f7'
+red       = '#f38ba8'
+maroon    = '#eba0ac'
+peach     = '#fab387'
+yellow    = '#f9e2af'
+green     = '#a6e3a1'
+teal      = '#94e2d5'
+sky       = '#89dceb'
+sapphire  = '#74c7ec'
+blue      = '#89b4fa'
+lavender  = '#b4befe'
+text      = '#cdd6f4'
+subtext1  = '#bac2de'
+subtext0  = '#a6adc8'
+overlay2  = '#9399b2'
+overlay1  = '#7f849c'
+overlay0  = '#6c7086'
+surface2  = '#585b70'
+surface1  = '#45475a'
+surface0  = '#313244'
+base      = '#1e1e2e'
+mantle    = '#181825'
+crust     = '#11111b'
+
+[character]
+success_symbol = '[➜](green bold)'
+error_symbol = '[x](red bold)'
+
+[directory]
+style = 'bold blue'
+read_only = ' 󰌾'
+read_only_style = 'red'
+truncation_length = 4
+truncate_to_repo = true
+
+[git_branch]
+symbol = ' '
+style = 'bold mauve'
+
+[git_status]
+style = 'bold yellow'
+
+[cmd_duration]
+style = 'bold peach'
+min_time = 500
+
+[username]
+style_user = 'bold teal'
+style_root = 'bold red'
+show_always = false
+
+[hostname]
+style = 'bold sapphire'
+ssh_only = true
+ssh_symbol = '󰣀'
+
+[package]
+symbol = '󰏗 '
+style = 'bold peach'
+
+# ── Language symbols ──────────────────────────────────────────────────────────
+
+[buf]
+symbol = ' '
+
+[kotlin]
+symbol = "\ue81b "
+style = 'bold mauve'
+format = 'via [$symbol($version )](bold mauve)'
+
+[bun]
+symbol = "\ue76f "
+style = 'bold yellow'
+format = 'via [$symbol($version )](bold yellow)'
+
+[gradle]
+symbol = "\ue7f2 "
+style = 'bold teal'
+format = 'via [$symbol($version )](bold teal)'
+
+[c]
+symbol = ' '
+style = 'bold blue'
+
+[conda]
+symbol = ' '
+
+[dart]
+symbol = ' '
+style = 'bold blue'
+
+[docker_context]
+symbol = ' '
+style = 'bold blue'
+
+[elixir]
+symbol = ' '
+style = 'bold mauve'
+
+[elm]
+symbol = ' '
+style = 'bold blue'
+
+[fossil_branch]
+symbol = ' '
+
+[golang]
+symbol = "\ue627 "
+style = 'bold sky'
+format = 'via [$symbol($version )](bold sky)'
+[guix_shell]
+symbol = ' '
+
+[haskell]
+symbol = ' '
+style = 'bold mauve'
+
+[haxe]
+symbol = '⌘ '
+
+[hg_branch]
+symbol = ' '
+
+[java]
+symbol = "\ue738 "
+style = 'bold peach'
+format = 'via [$symbol($version )](bold peach)'
+
+[julia]
+symbol = ' '
+style = 'bold mauve'
+
+[lua]
+symbol = ' '
+style = 'bold blue'
+
+[memory_usage]
+symbol = '󰍛 '
+style = 'bold mauve'
+
+[meson]
+symbol = '󰔷 '
+
+[nim]
+symbol = '󰆥 '
+style = 'bold yellow'
+
+[nix_shell]
+symbol = ' '
+style = 'bold blue'
+
+[nodejs]
+symbol = ' '
+disabled = true
+
+[python]
+symbol = ' '
+style = 'bold yellow'
+
+[rlang]
+symbol = '󰟔 '
+style = 'bold blue'
+
+[ruby]
+symbol = ' '
+style = 'bold red'
+
+[rust]
+symbol = ' '
+style = 'bold peach'
+
+[scala]
+symbol = ' '
+style = 'bold red'
+
+[spack]
+symbol = '🅢 '
+
+[pijul_channel]
+symbol = '🪺 '
+
+[zig]
+symbol = "\ue6a9 "
+style = 'bold peach'
+format = 'via [$symbol($version )](bold peach)'
+
+# ── OS symbols ────────────────────────────────────────────────────────────────
+
+[os]
+disabled = false
+style = 'bold text'
+
+[os.symbols]
+Alpaquita  = ' '
+Alpine     = ' '
+Amazon     = ' '
+Android    = ' '
+Arch       = ' '
+Artix      = ' '
+CentOS     = ' '
+Debian     = ' '
+DragonFly  = ' '
+Emscripten = ' '
+EndeavourOS = ' '
+Fedora     = ' '
+FreeBSD    = ' '
+Garuda     = '󰛓 '
+Gentoo     = ' '
+HardenedBSD = '󰞌 '
+Illumos    = '󰈸 '
+Linux      = ' '
+Mabox      = ' '
+Macos      = ' '
+Manjaro    = ' '
+Mariner    = ' '
+MidnightBSD = ' '
+Mint       = ' '
+NetBSD     = ' '
+NixOS      = ' '
+OpenBSD    = '󰈺 '
+openSUSE   = ' '
+OracleLinux = '󰌷 '
+Pop        = ' '
+Raspbian   = ' '
+Redhat     = ' '
+RedHatEnterprise = ' '
+Redox      = '󰀘 '
+Solus      = '󰠳 '
+SUSE       = ' '
+Ubuntu     = ' '
+Unknown    = ' '
+Windows    = '󰍲 '

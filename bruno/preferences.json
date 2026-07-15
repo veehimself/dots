@@ -1,0 +1,87 @@
+{
+	"window-bounds": {
+		"x": 12,
+		"y": 46,
+		"width": 1896,
+		"height": 1022
+	},
+	"preferences": {
+		"autoSave": {
+			"enabled": false,
+			"interval": 1000
+		},
+		"general": {
+			"defaultCollectionLocation": "",
+			"defaultWorkspacePath": ""
+		},
+		"onboarding": {
+			"hasLaunchedBefore": false
+		},
+		"beta": {},
+		"layout": {
+			"responsePaneOrientation": "horizontal"
+		},
+		"autoupdate": {
+			"downloadUpdates": true
+		},
+		"secretsProviders": [],
+		"license": {
+			"proxy": {
+				"auth": {}
+			}
+		},
+		"features": {
+			"terminal": true,
+			"apiSpec": true,
+			"fileExplorer": true,
+			"git": true,
+			"brunoJson": false
+		},
+		"proxy": {
+			"inherit": true,
+			"config": {
+				"protocol": "http",
+				"hostname": "",
+				"port": null,
+				"auth": {
+					"username": "",
+					"password": ""
+				},
+				"bypassProxy": ""
+			}
+		},
+		"font": {
+			"codeFont": "Maple Mono nf",
+			"codeFontSize": 21
+		},
+		"request": {
+			"sslVerification": false,
+			"customCaCertificate": {
+				"enabled": false,
+				"filePath": null
+			},
+			"keepDefaultCaCertificates": {
+				"enabled": true
+			},
+			"storeCookies": true,
+			"sendCookies": true,
+			"timeout": 0,
+			"oauth2": {
+				"useSystemBrowser": false
+			}
+		},
+		"awsConfig": {
+			"enabled": false,
+			"accessKeyId": "",
+			"secretAccessKey": "",
+			"region": "",
+			"sessionToken": ""
+		},
+		"azureConfig": {
+			"enabled": false,
+			"tenantId": "",
+			"clientId": "",
+			"clientSecret": ""
+		}
+	}
+}

@@ -1,0 +1,169 @@
+/* ╔══════════════════════════════════════════════╗
+   ║  waybar style.css — Catppuccin Mocha         ║
+   ║  ~/.config/waybar/style.css                  ║
+   ╚══════════════════════════════════════════════╝
+
+   Catppuccin Mocha palette reference:
+     base      #1e1e2e   mantle    #181825   surface0  #313244
+     surface1  #45475a   overlay0  #6c7086   text      #cdd6f4
+     mauve     #cba6f7   blue      #89b4fa   sky       #89dceb
+     green     #a6e3a1   yellow    #f9e2af   peach     #fab387
+     red       #f38ba8   pink      #f5c2e7
+*/
+
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font Mono", monospace;
+  font-size: 15px;
+  min-height: 0;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* ── Bar window — transparent so only pills show (Islands look) ──────────── */
+window#waybar {
+  background-color: transparent;
+  color: #cdd6f4;
+}
+
+/* ── Island pill — shared base for every module ──────────────────────────── */
+#workspaces,
+#custom-clock,
+#cpu,
+#memory,
+#custom-ak820battery,
+#backlight,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery {
+  background-color: #313244; /* surface0 */
+  color: #cdd6f4;
+  padding: 4px 12px;
+  margin: 4px 3px;
+  border-radius: 12px;
+}
+
+/* ── Workspaces ──────────────────────────────────────────────────────────── */
+#workspaces {
+  padding: 4px 6px;
+}
+
+#workspaces button {
+  color: #6c7086; /* overlay0 — inactive */
+  background: transparent;
+  padding: 0 7px;
+  border-radius: 8px;
+  font-size: 12px;
+  min-width: 22px;
+}
+
+#workspaces button.active {
+  color: #cba6f7; /* mauve */
+  background-color: #45475a; /* surface1 */
+}
+
+#workspaces button.urgent {
+  color: #f38ba8; /* red */
+}
+
+#workspaces button:hover {
+  color: #cdd6f4;
+  background-color: #45475a;
+}
+
+/* ── Clock ───────────────────────────────────────────────────────────────── */
+#custom-clock {
+  color: #cba6f7; /* mauve — signature Mocha accent */
+  font-weight: bold;
+  font-size: 16px;
+  padding: 4px 24px;
+  /* slightly larger pill for the center focal point */
+  border-radius: 14px;
+}
+
+/* ── CPU ─────────────────────────────────────────────────────────────────── */
+#cpu {
+  color: #89b4fa; /* blue */
+}
+
+/* waybar sets .high when usage > 90% (you can tune in config with "states") */
+#cpu.high {
+  color: #f38ba8;
+}
+
+/* ── Memory ──────────────────────────────────────────────────────────────── */
+#memory {
+  color: #89dceb; /* sky */
+}
+
+/* ── AK820 Keyboard Battery ──────────────────────────────────────────────── */
+#custom-ak820battery {
+  color: #a6e3a1; /* green */
+}
+
+/* unknown / disconnected state set by the script via "class" */
+#custom-ak820battery.unknown {
+  color: #6c7086;
+}
+
+/* ── Audio ───────────────────────────────────────────────────────────────── */
+#pulseaudio {
+  color: #f9e2af; /* yellow */
+}
+
+#pulseaudio.muted {
+  color: #6c7086;
+}
+
+/* ── Network ─────────────────────────────────────────────────────────────── */
+#network {
+  color: #89b4fa; /* blue */
+}
+
+#network.disconnected {
+  color: #f38ba8; /* red */
+}
+
+/* ── Bluetooth ───────────────────────────────────────────────────────────── */
+#bluetooth {
+  color: #89b4fa; /* blue */
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: #6c7086; /* overlay0 — greyed out */
+}
+
+/* ── Laptop Battery ──────────────────────────────────────────────────────── */
+#battery {
+  color: #a6e3a1; /* green */
+}
+
+#battery.charging,
+#battery.plugged {
+  color: #a6e3a1;
+}
+
+#battery.warning:not(.charging) {
+  color: #f9e2af; /* yellow */
+}
+
+#battery.critical:not(.charging) {
+  color: #f38ba8; /* red */
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    color: #fab387;
+  } /* alternates red → peach */
+}
+
+/* ── Brightness ──────────────────────────────────────────────────────────── */
+#backlight {
+  color: #f9e2af; /* yellow — same family as audio */
+}

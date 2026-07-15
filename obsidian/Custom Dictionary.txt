@@ -1,0 +1,9 @@
+2.4GHz
+AK820
+Ajazz
+OUTRO
+Shinetek
+Udev
+ashell
+trackpad
+checksum_v1 = fc7ec02f177ce90171d8f934088acdc5
